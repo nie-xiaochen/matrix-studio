@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta
+      name="description"
+      content="矩阵工坊 —— 本地运行的多平台内容分发工作台：视频、小红书图文、公众号文章，支持扫码登录、自动发布、撤销、本地定时与作品数据。"
+    />
+    <title>矩阵工坊 · 多平台内容分发工作台</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script src="/preferences.js"></script>
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/workspace.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main" data-action="skip">跳至主要内容</a>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#/dashboard" aria-label="矩阵工坊首页">
+          <img src="/favicon.svg" width="38" height="38" alt="" />
+          <span class="brand-name">矩阵工坊</span>
+        </a>
+
+        <span class="nav-section">内容管理</span>
+        <nav class="nav" aria-label="主导航">
+          <a class="nav-link" href="#/dashboard" data-route-link="dashboard" title="工作台" aria-label="工作台">
+            <span class="nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="2" /><rect x="13.5" y="3.5" width="7" height="7" rx="2" /><rect x="3.5" y="13.5" width="7" height="7" rx="2" /><rect x="13.5" y="13.5" width="7" height="7" rx="2" /></svg>
+            </span>
+            <span>工作台</span>
+          </a>
+          <a class="nav-link" href="#/accounts" data-route-link="accounts" title="账号管理" aria-label="账号管理">
+            <span class="nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.6" /><path d="M5 20c.7-3.4 3.4-5.4 7-5.4s6.3 2 7 5.4" /></svg>
+            </span>
+            <span>账号管理</span>
+          </a>
+          <a class="nav-link" href="#/publish" data-route-link="publish" title="新建发布" aria-label="新建发布">
+            <span class="nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 6H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7M10 14l.5-3L18 3.5a2.12 2.12 0 0 1 3 3L13 14z"/></svg>
+            </span>
+            <span>新建发布</span>
+          </a>
+          <a class="nav-link" href="#/tasks" data-route-link="tasks" title="任务记录" aria-label="任务记录">
+            <span class="nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4.5h10a2 2 0 0 1 2 2v13H5v-13a2 2 0 0 1 2-2Z" /><path d="M9 2.8h6v3.4H9z" /><path d="M8.7 11h6.6M8.7 15.2h4.4" /></svg>
+            </span>
+            <span>任务记录</span>
+            <span class="nav-count" id="nav-task-count" hidden>0</span>
+          </a>
+          <a class="nav-link" href="#/metrics" data-route-link="metrics" title="作品数据" aria-label="作品数据">
+            <span class="nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V11M10 20V4M16 20v-7M22 20H2" /></svg>
+            </span>
+            <span>作品数据</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <a class="nav-link" data-route-link="guide" href="#/guide" title="使用指导">
+            <span class="nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4.7 2.5Q12 12.5 12 14m0 3v.1"/></svg>
+            </span>
+            <span>使用指导</span>
+          </a>
+          <div class="server-chip" role="status"><span class="chip-dot"></span><span id="service-label">正在连接</span><small id="sidebar-version"></small></div>
+        </div>
+      </aside>
+
+      <main class="main" id="main">
+        <div class="toolbar" id="toolbar"></div>
+        <div id="view" class="view">
+          <div class="loading-screen">
+            <span class="spinner spinner-lg"></span>
+            <p>正在连接本地服务…</p>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <div id="toast-root" class="toast-root" aria-live="polite" aria-atomic="false"></div>
+    <dialog id="app-dialog" class="app-dialog" aria-labelledby="dialog-title"></dialog>
+
+    <dialog id="finder" aria-label="搜索工作空间"></dialog>
+    <noscript>
+      <div class="noscript">矩阵工坊需要启用 JavaScript 才能运行，请在浏览器中允许 JavaScript 后刷新页面。</div>
+    </noscript>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

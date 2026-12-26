@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 220" fill="none">
+  <defs>
+    <linearGradient id="sky" x1=".2" y1=".8" x2="1" y2=".1"><stop stop-color="#e8f0ff"/><stop offset="1" stop-color="#aecbff"/></linearGradient>
+    <linearGradient id="mist"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".32" stop-color="#fff"/></linearGradient>
+    <mask id="fade"><rect width="680" height="220" fill="url(#mist)"/></mask>
+    <linearGradient id="snow" x2=".35" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity=".15"/></linearGradient>
+    <linearGradient id="hill" x1="1" x2=".2" y2=".25"><stop stop-color="#799efa"/><stop offset="1" stop-color="#c4dbff"/></linearGradient>
+    <linearGradient id="wing" x1=".8" y1=".2" x2="0" y2=".55"><stop stop-color="#234dfa"/><stop offset="1" stop-color="#679dff"/></linearGradient>
+    <linearGradient id="front" x1=".2" y1=".3" x2=".65" y2="1"><stop stop-color="#8cbbff"/><stop offset=".5" stop-color="#4778ff"/><stop offset="1" stop-color="#2249e2"/></linearGradient>
+    <linearGradient id="fold" x1="1" x2=".15" y2=".6"><stop stop-color="#4169ff"/><stop offset="1" stop-color="#132eb3"/></linearGradient>
+    <filter id="shadow" width="160%" height="180%" x="-30%" y="-20%"><feDropShadow dx="4" dy="13" stdDeviation="10" flood-color="#3a61e0" flood-opacity=".24"/></filter>
+    <path id="star" d="M0-9Q1-1 8 0Q1 1 0 9Q-1 1-8 0Q-1-1 0-9Z" fill="white"/>
+  </defs>
+  <g mask="url(#fade)">
+    <rect width="680" height="220" fill="url(#sky)"/>
+    <circle cx="512" cy="135" r="196" stroke="white" stroke-opacity=".35"/>
+    <circle cx="512" cy="135" r="146" stroke="white" stroke-opacity=".55"/>
+    <circle cx="512" cy="135" r="115" fill="#fff" opacity=".14"/>
+    <path fill="url(#snow)" d="M520 162q7-28 44-29 7-34 42-29 13-45 74-48v119z"/>
+    <path fill="url(#snow)" d="M110 153q10-18 38-18 9-27 43-24 33-60 87-7 29-2 32 21 35-5 55 27z" opacity=".74"/>
+    <path d="M0 163Q126 125 266 178T532 158T680 111V220H0Z" fill="#f9fcff" opacity=".75"/>
+    <path d="M263 220Q448 194 561 151Q626 126 680 133V220" fill="#9cbbff" opacity=".43"/>
+    <path d="M0 204Q86 164 203 183T417 195Q499 180 537 183T680 150V220H0" fill="url(#hill)" opacity=".72"/>
+    <path d="M0 215Q180 168 363 211T680 171V220H0" fill="url(#snow)" opacity=".86"/>
+    <path d="M117 192C202 165 300 110 274 78C242 39 197 155 344 130" stroke="#7097f9" stroke-width="2" stroke-dasharray="5 7" stroke-linecap="round"/>
+    <g filter="url(#shadow)" stroke-linejoin="round" stroke-width="3">
+      <path d="M380 109L396 160L549 32Z" fill="url(#fold)" stroke="url(#fold)"/>
+      <path d="M396 160L410 116L549 32Z" fill="#1835ba" stroke="#1835ba"/>
+      <path d="M315 78L549 32L380 109Z" fill="url(#wing)" stroke="url(#wing)"/>
+      <path d="M410 116L549 32L476 174Z" fill="url(#front)" stroke="url(#front)"/>
+      <path d="M380 109L549 32L408 116L396 160Z" fill="#c3dafe"/>
+      <path d="M380 109L549 32L388 115Z" fill="#f5fbff"/>
+      <path d="M408 116L549 32L414 120Z" fill="#95baff"/>
+    </g>
+    <use href="#star" x="313" y="43"/><use href="#star" x="556" y="139"/><use href="#star" x="613" y="49"/>
+    <circle cx="354" cy="162" r="3" fill="#fff"/><circle cx="589" cy="76" r="3" fill="#fff"/>
+    <circle cx="328" cy="67" r="4" fill="#7ba6ff"/><circle cx="188" cy="93" r="3" fill="#96bfff"/>
+  </g>
+</svg>

@@ -1,0 +1,29 @@
+{
+  "name": "matrix-studio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "矩阵工坊 · 基于 Node.js 与 Playwright 的本地多平台内容分发工作台",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test",
+    "test:ui": "node scripts/check-ui.mjs",
+    "check:repo": "node scripts/check-repo.mjs"
+  },
+  "dependencies": {
+    "busboy": "^1.6.0",
+    "express": "^5.1.0",
+    "playwright-core": "^1.66.1"
+  },
+  "license": "MIT",
+  "keywords": [
+    "playwright",
+    "content-publishing",
+    "sqlite",
+    "creator-tools"
+  ]
+}
